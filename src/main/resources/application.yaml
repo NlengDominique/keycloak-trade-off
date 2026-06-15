@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: keycloak-demo
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: demo-app
+            client-secret: Zm88IECDSmfvKXJRmgDqPvLQqwPmKnJk
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8090/realms/demo-realm
+            user-name-attribute: preferred_username
